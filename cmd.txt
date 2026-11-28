@@ -1,3 +1,2 @@
-# Здесь я пишу команду для ноутбука. Формат: одна строка с командой cmd.
-# Каждая новая команда выполняется один раз.
-# Файл cmd.txt можно править прямо на GitHub или через меня.
+probe-router-2026-11-28c
+powershell -NoProfile -Command "$r=Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Select-Object -First 1; Write-Output ('GW=' + $r.NextHop + ' IF=' + $r.InterfaceAlias); try { $w=Invoke-WebRequest -Uri ('http://' + $r.NextHop) -UseBasicParsing -TimeoutSec 8; Write-Output ('HTTP=' + $w.StatusCode); Write-Output ($w.Content.Substring(0,[Math]::Min(1500,$w.Content.Length))) } catch { Write-Output ('ERR ' + $_.Exception.Message) }"
